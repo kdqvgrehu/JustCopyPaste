@@ -1,0 +1,16 @@
+name: JustCopyPaste
+options:
+  bundleIdPrefix: com.personal
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  JustCopyPaste:
+    type: application
+    platform: iOS
+    sources:
+      - JustCopyPaste
+    settings:
+      base:
+        INFOPLIST_FILE: JustCopyPaste/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.justcopypaste
+        SWIFT_VERSION: "5.9"
