@@ -1,0 +1,47 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Compilar IPA (macOS)
+    runs-on: macos-14
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Generar proyecto Xcode (.xcodeproj)
+        run: xcodegen generate
+
+      - name: Compilar aplicación iOS (sin firma para sideload)
+        run: |
+          xcodebuild -project JustCopyPaste.xcodeproj \
+            -scheme JustCopyPaste \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/build" \
+            clean build
+
+      - name: Empaquetar archivo .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/JustCopyPaste.app Payload/
+          zip -r JustCopyPaste.ipa Payload
+
+      - name: Subir IPA como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JustCopyPaste-IPA
+          path: JustCopyPaste.ipa
