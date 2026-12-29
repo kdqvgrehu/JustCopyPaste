@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     name: Compilar IPA (macOS)
-    runs-on: macos-latest
+    runs-on: macos-13
 
     steps:
       - name: Descargar código del repositorio
